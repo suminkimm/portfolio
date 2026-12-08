@@ -3,10 +3,12 @@ import { notFound } from "next/navigation";
 import type { ComponentType } from "react";
 import { getProject, PROJECTS, type ProjectSlug } from "@/content/projects";
 import ApplicationInsights from "./projects/ApplicationInsights";
+import FlexNodes from "./projects/FlexNodes";
 import ManagedKubernetesNamespaces from "./projects/ManagedKubernetesNamespaces";
 import ParkSmart from "./projects/ParkSmart";
 
 const PROJECT_PAGES: Record<ProjectSlug, ComponentType> = {
+  "flex-nodes-aks": FlexNodes,
   "managed-kubernetes-namespaces": ManagedKubernetesNamespaces,
   "application-insights-aks": ApplicationInsights,
   "park-smart": ParkSmart,

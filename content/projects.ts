@@ -1,5 +1,6 @@
 import type { StaticImageData } from "next/image";
 import applicationInsightsCover from "@/app/images/appInsights/application-insights-for-aks.png";
+import flexNodesCover from "@/app/images/flexNodes/flex-nodes-for-aks.png";
 import managedNamespacesCover from "@/app/images/managedNamespaces/Managed Kubernetes Namespaces.png";
 import parkSmartCover from "@/app/images/parkSmart/final_parkingsign_green.png";
 
@@ -15,6 +16,14 @@ export type Project = {
 };
 
 export const PROJECTS = [
+  {
+    slug: "flex-nodes-aks",
+    name: "Flex Nodes for AKS",
+    organization: "Microsoft",
+    year: "2026",
+    summary: "Onboarding customer-managed machines to AKS.",
+    cover: flexNodesCover,
+  },
   {
     slug: "managed-kubernetes-namespaces",
     name: "Managed Kubernetes Namespaces",
@@ -49,6 +58,7 @@ export const getProject = (slug: string): Project | undefined =>
 export const DOCUMENTATION_URLS = {
   applicationInsights:
     "https://learn.microsoft.com/en-us/azure/azure-monitor/containers/kubernetes-codeless?tabs=portal",
+  flexNodes: "https://learn.microsoft.com/en-us/azure/aks/flex-nodes-for-aks-overview",
   managedKubernetesNamespaces:
     "https://learn.microsoft.com/en-us/azure/aks/concepts-managed-namespaces",
 } as const;
