@@ -30,12 +30,15 @@ export const COLOR_GROUPS: ColorGroup[] = [
       { name: "ink-muted", className: "bg-ink-muted", usage: "Captions, labels, inactive navigation" },
       { name: "ink-faint", className: "bg-ink-faint", usage: "Footer credit, social icons, separators" },
       { name: "line", className: "bg-line", usage: "Dividers and borders" },
+      { name: "scrim", className: "bg-scrim", usage: "Dims the page behind the photo dialog" },
     ],
   },
   {
     title: "Accent",
     colors: [
       { name: "accent", className: "bg-accent", usage: "Hover, active navigation, focus ring, cursor" },
+      { name: "glow-teal", className: "bg-glow-teal", usage: "Project card edge glow only" },
+      { name: "glow-lime", className: "bg-glow-lime", usage: "Project card edge glow only" },
     ],
   },
 ];
@@ -136,7 +139,7 @@ export const SHADOWS = [
 ];
 
 export const DURATIONS: ScaleToken[] = [
-  { name: "--duration-fast", value: "150ms", fraction: 150 / 700, usage: "Hover color, cursor" },
-  { name: "--duration-base", value: "300ms", fraction: 300 / 700, usage: "Card hover, page enter, clock" },
+  { name: "--duration-fast", value: "150ms", fraction: 150 / 700, usage: "Hover color, cursor, dialog close" },
+  { name: "--duration-base", value: "300ms", fraction: 300 / 700, usage: "Card and photo hover, page enter, dialog open, clock" },
   { name: "--duration-slow", value: "700ms", fraction: 1, usage: "Hero intro, scroll reveal" },
 ];

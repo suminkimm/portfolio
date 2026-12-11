@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
+import mkNamespaceOverview from "@/app/images/managedNamespaces/overview.png";
+import GalleryPhoto from "@/components/about/GalleryPhoto";
 import ProjectTag from "@/components/home/ProjectTag";
 import WorkCard from "@/components/home/WorkCard";
 import NavLink from "@/components/layout/NavLink";
 import RevealGroup from "@/components/motion/RevealGroup";
 import DocumentationLink from "@/components/project/DocumentationLink";
 import ProjectChapter, { ChapterSubhead } from "@/components/project/ProjectChapter";
+import ProjectImage from "@/components/project/ProjectImage";
 import ProjectLayout from "@/components/project/ProjectLayout";
+import { ABOUT_GALLERY } from "@/content/about";
 import { PROJECTS } from "@/content/projects";
 import ClockDemo from "./_components/ClockDemo";
 import ColorSwatch from "./_components/ColorSwatch";
@@ -131,8 +135,9 @@ export default function DesignSystem() {
 
       <ProjectChapter id="motion" label="Motion">
         <p className="m-0 text-ink-muted">
-          Every transition uses ease-out-expo. Items entering together are staggered by 90ms. Everything
-          becomes instant when the visitor prefers reduced motion.
+          Anything that moves or grows uses ease-out-expo. Fades are linear, and exits, like closing the photo
+          dialog, ease in so they get out of the way quickly. Items entering together are staggered by 90ms.
+          Everything becomes instant when the visitor prefers reduced motion.
         </p>
         <div>
           {DURATIONS.map(({ name, value, fraction, usage }) => (
@@ -195,6 +200,21 @@ export default function DesignSystem() {
           <WorkCard project={PROJECTS[0]} />
         </div>
 
+        <ChapterSubhead>Gallery photo</ChapterSubhead>
+        <p className="m-0 text-ink-muted">
+          Used on the About page. Hover to see the photo grow like a project card, then click to open it in a
+          dialog with its caption. The × in the dialog&apos;s top band, Escape, or a click outside closes it.
+        </p>
+        <div className="w-48">
+          <GalleryPhoto photo={ABOUT_GALLERY[3].photos[0]} aspectClassName="aspect-[4/3]" />
+        </div>
+
+        <ChapterSubhead>Case study image</ChapterSubhead>
+        <p className="m-0 text-ink-muted">
+          Screenshots and GIFs in case studies sit on white with a 1px line border and shadow-media.
+        </p>
+        <ProjectImage src={mkNamespaceOverview} alt="Managed Kubernetes Namespace overview in the Azure Portal" />
+
         <ChapterSubhead>Project tag</ChapterSubhead>
         <div className={`${SPECIMEN} bg-fill`}>
           <ProjectTag organization="Microsoft" year="2026" />
@@ -252,6 +272,9 @@ export default function DesignSystem() {
             <span className="size-3 bg-accent shadow-glow" /> Over links · 12px
           </span>
         </div>
+        <p className="m-0 text-ink-muted">
+          Fine pointers only. Over embedded video and inside the photo dialog, the system cursor takes over.
+        </p>
 
         <ChapterSubhead>Divider</ChapterSubhead>
         <div className="grid gap-3">
