@@ -46,6 +46,8 @@ export const EXPERIENCE: Experience[] = [
 export type GalleryPhoto = {
   src: StaticImageData;
   alt: string;
+  /** Shown under the photo when it opens in the dialog */
+  caption: string;
   /** Crop applied in the gallery grid */
   aspect: "portrait" | "landscape" | "square";
 };
@@ -58,28 +60,73 @@ export type GalleryGroup = {
 export const ABOUT_GALLERY: GalleryGroup[] = [
   {
     label: "Me",
-    photos: [{ src: me, alt: "Su Min Kim smiling by the water at dusk", aspect: "portrait" }],
+    photos: [
+      {
+        src: me,
+        alt: "Su Min Kim smiling by the water at dusk",
+        caption:
+          "This is from one of my many trips to Hawaii! I love visiting the island to replenish my vitamin D.",
+        aspect: "portrait",
+      },
+    ],
   },
   {
     label: "Painting",
     photos: [
-      { src: paintingMoonrise, alt: "Acrylic painting of a moon rising over still water", aspect: "square" },
-      { src: paintingSunsetMeadow, alt: "Acrylic painting of a sunset over a wildflower meadow", aspect: "square" },
-      { src: paintingMountains, alt: "Acrylic painting of snowy mountains above a green valley", aspect: "square" },
+      {
+        src: paintingMoonrise,
+        alt: "Acrylic painting of a sunrise over mountains and still water",
+        caption:
+          "Acrylic painting of a sunrise over the mountains. Inspired by Monet.",
+        aspect: "square",
+      },
+      {
+        src: paintingSunsetMeadow,
+        alt: "Acrylic painting of a sunset over a wildflower meadow",
+        caption: "Acrylic painting of a meadow illuminated by the sunset.",
+        aspect: "square",
+      },
+      {
+        src: paintingMountains,
+        alt: "Acrylic painting of snowy mountains above a green valley",
+        caption: "Acrylic painting of Rainier in the summer time.",
+        aspect: "square",
+      },
     ],
   },
   {
     label: "Knitting",
     photos: [
-      { src: knittingSweater, alt: "Hand-knit sage green sweater", aspect: "landscape" },
-      { src: knittingBeanie, alt: "Hand-knit charcoal beanie", aspect: "portrait" },
+      {
+        src: knittingSweater,
+        alt: "Hand-knit sage green sweater",
+        caption: "The first sweater I ever knitted! It took me about 3 months.",
+        aspect: "landscape",
+      },
+      {
+        src: knittingBeanie,
+        alt: "Hand-knit charcoal beanie",
+        caption: "A beanie that I knit for my dad's birthday.",
+        aspect: "portrait",
+      },
     ],
   },
   {
     label: "Clay",
     photos: [
-      { src: clayCups, alt: "Three glazed ceramic cups", aspect: "landscape" },
-      { src: clayBowl, alt: "Speckled glazed ceramic bowl", aspect: "portrait" },
+      {
+        src: clayCups,
+        alt: "Three glazed ceramic cups",
+        caption:
+          "I travelled to a Japanese pottery studio in NYC to take pottery classes in my last semester of college.",
+        aspect: "landscape",
+      },
+      {
+        src: clayBowl,
+        alt: "Speckled glazed ceramic bowl",
+        caption: "A small bowl that I created in a pottery studio in Seattle.",
+        aspect: "portrait",
+      },
     ],
   },
 ];

@@ -189,6 +189,100 @@ summary:focus-visible {
 }
 
 /* ================================
+   Photo dialog (About gallery)
+   ================================ */
+
+.photo-dialog {
+  max-width: min(64rem, 92vw);
+  max-height: 92vh;
+  margin: auto;
+  /* The extra top padding holds the close button, so it never sits on the photo */
+  padding: 3rem 1.25rem 1.25rem;
+  border: 0;
+  background: var(--color-white);
+  color: var(--color-ink);
+  overflow: visible;
+}
+
+.photo-dialog::backdrop {
+  background: rgb(17 17 17 / 0.55);
+}
+
+.photo-dialog__close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--color-ink-muted);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.photo-dialog__close:hover,
+.photo-dialog__close:focus-visible {
+  color: var(--color-ink);
+}
+
+/* The dialog sits in the top layer above the custom cursor, so the system cursor takes over there */
+@media (pointer: fine) {
+  .photo-dialog,
+  .photo-dialog * {
+    cursor: auto;
+  }
+
+  .photo-dialog__close {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .photo-dialog[open] {
+    animation: photo-dialog-in var(--duration-base) var(--ease-out-expo);
+  }
+
+  .photo-dialog[open]::backdrop {
+    animation: photo-backdrop-in var(--duration-base) linear;
+  }
+
+  /* Dismiss mirrors the open: the card shrinks slightly as it fades, with the backdrop */
+  .photo-dialog.is-closing {
+    animation: photo-dialog-out var(--duration-fast) ease-in forwards;
+  }
+
+  .photo-dialog.is-closing::backdrop {
+    animation: photo-backdrop-out var(--duration-fast) linear forwards;
+  }
+}
+
+@keyframes photo-dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+@keyframes photo-backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes photo-dialog-out {
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+@keyframes photo-backdrop-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* ================================
    Motion
    ================================ */
 

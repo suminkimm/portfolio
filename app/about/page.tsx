@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import GalleryPhoto from "@/components/about/GalleryPhoto";
 import PageContainer from "@/components/layout/PageContainer";
 import HeroReveal from "@/components/motion/HeroReveal";
 import RevealGroup from "@/components/motion/RevealGroup";
-import { ABOUT_GALLERY, EXPERIENCE, type GalleryPhoto } from "@/content/about";
+import { ABOUT_GALLERY, EXPERIENCE, type GalleryPhoto as GalleryPhotoData } from "@/content/about";
 
 export const metadata: Metadata = {
   title: "About",
 };
 
-const ASPECT_CLASSES: Record<GalleryPhoto["aspect"], string> = {
+const ASPECT_CLASSES: Record<GalleryPhotoData["aspect"], string> = {
   portrait: "aspect-[4/5]",
   landscape: "aspect-[4/3]",
   square: "aspect-square",
@@ -76,15 +76,7 @@ function PhotoGallery() {
                   " "
                 )}
               </figcaption>
-              <div className={`relative overflow-hidden bg-fill ${ASPECT_CLASSES[photo.aspect]}`}>
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 640px) 50vw, 13rem"
-                />
-              </div>
+              <GalleryPhoto photo={photo} aspectClassName={ASPECT_CLASSES[photo.aspect]} />
             </figure>
           )),
         )}
