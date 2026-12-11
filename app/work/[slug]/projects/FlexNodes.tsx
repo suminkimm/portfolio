@@ -1,5 +1,12 @@
+import deploymentProgress from "@/app/images/flexNodes/deploymentProgress.gif";
+import emptyNodePool from "@/app/images/flexNodes/emptyNodePool.gif";
+import onboardAzureMachine from "@/app/images/flexNodes/onboardAzureMachine.gif";
+import onboardExternalMachine from "@/app/images/flexNodes/onboardExternalMachine.gif";
+import selectMachines from "@/app/images/flexNodes/selectMachines.gif";
+import createFlexNodePool from "@/app/images/flexNodes/createFlexNodePool.gif";
 import DocumentationLink from "@/components/project/DocumentationLink";
 import ProjectChapter, { ChapterSubhead } from "@/components/project/ProjectChapter";
+import ProjectImage from "@/components/project/ProjectImage";
 import ProjectImpact from "@/components/project/ProjectImpact";
 import ProjectLayout from "@/components/project/ProjectLayout";
 import { DOCUMENTATION_URLS } from "@/content/projects";
@@ -38,6 +45,11 @@ export default function FlexNodes() {
       facts={FACTS}
       chapters={CHAPTERS}
     >
+      <ProjectImage
+        src={createFlexNodePool}
+        alt="Creating a flex node pool from an existing Azure virtual machine, from choosing the machine to tracking deployment"
+      />
+
       <ProjectChapter id="overview" label="Overview" title="Adding customer-managed machines to AKS clusters">
         <p>
           Flex nodes extend AKS to virtual machines and bare metal hosts that customers manage themselves,
@@ -87,24 +99,40 @@ export default function FlexNodes() {
           Customers can choose from their existing Azure virtual machines and Azure Arc-enabled servers. The
           Portal checks their permissions on each machine before onboarding starts.
         </p>
+        <ProjectImage
+          src={selectMachines}
+          alt="Choosing an existing Azure virtual machine from the machine picker"
+        />
 
         <ChapterSubhead>Onboarding Azure machines</ChapterSubhead>
         <p>
           For Azure machines, the Portal runs the onboarding script on each machine. Customers don&apos;t need to
           sign into the machines or run anything themselves.
         </p>
+        <ProjectImage
+          src={onboardAzureMachine}
+          alt="Reviewing the flex node pool and the onboarding script that the Portal runs on the selected machine"
+        />
 
         <ChapterSubhead>Onboarding machines outside Azure</ChapterSubhead>
         <p>
           The Portal can&apos;t run the script on machines outside Azure. For these machines, customers download
           the onboarding script from the Portal and run it on each host.
         </p>
+        <ProjectImage
+          src={onboardExternalMachine}
+          alt="Creating a flex node pool for machines outside Azure and downloading the onboarding script"
+        />
 
         <ChapterSubhead>Deployment progress</ChapterSubhead>
         <p>
           Onboarding an Azure machine has several steps and can take a while. The deployment view shows the
           progress of each step, so customers can see where onboarding is.
         </p>
+        <ProjectImage
+          src={deploymentProgress}
+          alt="Deployment view showing each onboarding step complete in turn"
+        />
 
         <ChapterSubhead>Empty flex node pools</ChapterSubhead>
         <p>
@@ -112,6 +140,10 @@ export default function FlexNodes() {
           column for that pool shows a link instead of a count. The link opens a page that explains how to add
           machines to the pool.
         </p>
+        <ProjectImage
+          src={emptyNodePool}
+          alt="Opening the Finish setup link for an empty flex node pool and viewing its onboarding script"
+        />
       </ProjectChapter>
 
       <ProjectChapter
