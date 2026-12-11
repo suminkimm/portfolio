@@ -1,3 +1,5 @@
+import deleteNode from "@/app/images/flexNodes/deleteNode.gif";
+import deleteNodePool from "@/app/images/flexNodes/deleteNodePool.gif";
 import deploymentProgress from "@/app/images/flexNodes/deploymentProgress.gif";
 import emptyNodePool from "@/app/images/flexNodes/emptyNodePool.gif";
 import onboardAzureMachine from "@/app/images/flexNodes/onboardAzureMachine.gif";
@@ -92,6 +94,7 @@ export default function FlexNodes() {
           <li>A download path for machines outside Azure</li>
           <li>Deployment progress for the multistep onboarding</li>
           <li>A call to action for flex node pools with no nodes</li>
+          <li>Deleting flex nodes and flex node pools</li>
         </ul>
 
         <ChapterSubhead>Selecting existing machines</ChapterSubhead>
@@ -143,6 +146,23 @@ export default function FlexNodes() {
         <ProjectImage
           src={emptyNodePool}
           alt="Opening the Finish setup link for an empty flex node pool and viewing its onboarding script"
+        />
+
+        <ChapterSubhead>Deleting flex nodes and node pools</ChapterSubhead>
+        <p>
+          Customers can delete a flex node from the Nodes tab. After they confirm, a notification shows the
+          deletion in progress and when it finishes, and the node is removed from the list.
+        </p>
+        <ProjectImage
+          src={deleteNode}
+          alt="Selecting a flex node in the Nodes tab, confirming the deletion, and seeing it removed from the list"
+        />
+        <p>
+          Deleting a flex node pool works the same way from the Node pools tab.
+        </p>
+        <ProjectImage
+          src={deleteNodePool}
+          alt="Selecting a flex node pool, confirming the deletion, and seeing it removed from the node pools list"
         />
       </ProjectChapter>
 
